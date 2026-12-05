@@ -6,6 +6,7 @@ A responsive, multi-page portfolio website and progressive web app (PWA).
 
 - Separate home, about, portfolio, services, and contact pages
 - Project search and category filters
+- Project case-study notes covering goals, scope, contribution, technologies, and demo or documentation status
 - Persistent light and dark themes
 - Installable app experience on supported browsers
 - Offline access to the site pages and local assets after the first visit

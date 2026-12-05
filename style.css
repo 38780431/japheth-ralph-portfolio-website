@@ -499,16 +499,17 @@ header .container {
   grid-template-columns: 1fr;
   margin-bottom: 20px;
   border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--bg);
+  border-radius: 22px;
+  background: linear-gradient(155deg, var(--surface), var(--bg) 72%);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.12);
   overflow: hidden;
-  transition: 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 24px;
 }
 
 .project-grid .project-card {
@@ -522,6 +523,8 @@ header .container {
 .project-grid .project-card > h3,
 .project-grid .project-card > .project-description,
 .project-grid .project-card > .project-details,
+.project-grid .project-card > .project-case-study,
+.project-grid .project-card > .project-tech-label,
 .project-grid .project-card > .tech-tags {
   margin-right: 24px;
   margin-left: 24px;
@@ -539,6 +542,73 @@ header .container {
   margin-bottom: 16px;
 }
 
+.project-case-study {
+  display: grid;
+  gap: 0;
+  margin-top: 4px;
+  margin-bottom: 22px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.project-case-study > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.project-case-study > div:first-child {
+  border-top: 0;
+}
+
+.project-case-study > div:last-child {
+  padding-bottom: 12px;
+}
+
+.project-case-study dt {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.project-case-study dd {
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  opacity: 0.82;
+}
+
+.project-case-study dd strong {
+  color: var(--text);
+}
+
+.project-tech-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-tech-label::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
 .project-grid .project-links {
   margin: auto 24px 24px;
   padding-top: 18px;
@@ -550,7 +620,7 @@ header .container {
 }
 
 .preview-nutrition.has-screenshot img {
-  object-position: center bottom;
+  object-position: center 18%;
 }
 
 .project-preview {
@@ -737,8 +807,9 @@ header .container {
 .preview-portfolio { background: linear-gradient(145deg, rgba(184, 243, 91, 0.18), transparent 46%), linear-gradient(135deg, #1a2118, #0d100c); }
 
 .project-card:hover {
-  border-color: rgba(184, 243, 91, 0.28);
-  transform: translateY(-4px);
+  border-color: rgba(184, 243, 91, 0.4);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.2);
+  transform: translateY(-5px);
 }
 
 .project-content {
@@ -783,6 +854,13 @@ header .container {
   background: var(--surface-2);
   color: var(--muted);
   font-size: 0.78rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.project-card .tech-tags span:hover {
+  border-color: rgba(184, 243, 91, 0.35);
+  background: rgba(184, 243, 91, 0.08);
+  color: var(--text);
 }
 
 .features {
@@ -1108,6 +1186,24 @@ footer {
   .skill-item,
   .service-box {
     min-height: 0;
+  }
+
+  .project-case-study {
+    padding: 6px 13px;
+  }
+
+  .project-case-study > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 11px 0;
+  }
+
+  .project-case-study > div:last-child {
+    padding-bottom: 11px;
+  }
+
+  .project-case-study dt {
+    font-size: 0.64rem;
   }
 
   .back-to-top {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jrn-portfolio-v4';
+const CACHE_NAME = 'jrn-portfolio-v5';
 const APP_FILES = [
     '',
     'index.html',
