@@ -5,6 +5,41 @@ const themeToggle = document.querySelector('.theme-toggle');
 const backToTop = document.querySelector('.back-to-top');
 const installButton = document.querySelector('#install-app');
 
+const pageRevealItems = Array.from(document.querySelectorAll([
+    'header',
+    '#main-content > .section > .container > *',
+    '#main-content .hero-content > *',
+    '#main-content .profile-image-container',
+    '#main-content #home > .social-media',
+    '#main-content .about-content > *',
+    '#main-content .skills-list > *',
+    '#main-content .experience-list > *',
+    '#main-content .education-list > *',
+    '#main-content .services-container > *',
+    '#main-content .project-filters > *',
+    '#main-content .project-grid > *',
+    '#main-content .contact-container > *',
+    '#main-content .contact-info > *',
+    '#main-content .contact-info .detail-item',
+    '#main-content #contact-form > *',
+    'footer'
+].join(', ')));
+const revealWindow = 4000;
+
+pageRevealItems.forEach((element, index) => {
+    const delay = pageRevealItems.length > 1
+        ? Math.round(index * revealWindow / (pageRevealItems.length - 1))
+        : 0;
+    element.style.setProperty('--page-reveal-delay', `${delay}ms`);
+    element.classList.add('page-reveal');
+});
+document.body.classList.add('page-ready');
+
+const skipPageReveal = () => document.body.classList.add('page-reveal-skipped');
+['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(eventName => {
+    document.addEventListener(eventName, skipPageReveal, { once: true, passive: true });
+});
+
 const applyTheme = theme => {
     const isLight = theme === 'light';
     document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
