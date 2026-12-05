@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jrn-portfolio-v5';
+const CACHE_NAME = 'jrn-portfolio-v10';
 const APP_FILES = [
     '',
     'index.html',
@@ -21,7 +21,12 @@ const APP_FILES = [
 self.addEventListener('install', event => {
     event.waitUntil((async () => {
         const cache = await caches.open(CACHE_NAME);
-        await cache.addAll(APP_FILES.map(file => new URL(file, self.registration.scope)));
+        await Promise.all(APP_FILES.map(async file => {
+            const url = new URL(file, self.registration.scope);
+            const response = await fetch(new Request(url, { cache: 'reload' }));
+            if (!response.ok) throw new Error(`Unable to cache ${url.pathname}: ${response.status}`);
+            await cache.put(url, response);
+        }));
         await self.skipWaiting();
     })());
 });

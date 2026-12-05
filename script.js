@@ -39,9 +39,6 @@ if (themeToggle) {
     });
 }
 
-const year = document.getElementById('year');
-if (year) year.textContent = new Date().getFullYear();
-
 if (hamburger && navLinks) {
     hamburger.addEventListener('click', () => {
         const open = navLinks.classList.toggle('active');
